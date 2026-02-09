@@ -1,0 +1,57 @@
+
+# cnfiguración de autenticación de prueba:
+#  x-api-key : Se utiliza esta clave por temas de practicidad y simplicidad en el examen
+#  la clave de prueba configurada en el archivo .env es:
+#   API_KEY=mi-clave-secreta-de-prueba-12345
+#   
+#   JWT: se pueden probar pero hay que realizar una generacion con la firma que figura en 
+# el archivo .env
+
+# Variables de configuración
+@urlBase = http://localhost:3000/api/v1
+@apiKey = mi-clave-secreta-de-prueba-12345
+@tokenJwt = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvIjoiYWRtaW4iLCJpYXQiOjE3NzA2NzcyNjEsImV4cCI6MTc3MDY4MDg2MX0.V9M41-iSfR19xGzuA013ZbfYDhOEIZu3_94rRSYqJZM
+
+
+### crear producto
+POST {{urlBase}}/productos
+Content-Type: application/json
+
+{
+  "producto": "Monitor Samsung 24 pulgadas",
+  "stockAmount": 50
+}
+
+### listar todos los producto
+GET {{urlBase}}/productos
+
+
+### obtener producto por id
+GET {{urlBase}}/productos/b5d7b5df-c2c0-48c9-86f3-107dc475e1db
+
+### otener los primeros 15 álbumes en formato CSV
+GET {{urlBase}}/albums/csv
+### update sin autenticacion - debe devolver 401
+PUT {{urlBase}}/productos/e441ed75-2961-4f4f-be46-e22fc9c8c389
+Content-Type: application/json
+
+{
+  "producto": "Monitor Samsung 27 pulgadas (actualizado)",
+  "stockAmount": 75
+}
+
+### update con x-api-key valida
+PUT {{urlBase}}/productos/e441ed75-2961-4f4f-be46-e22fc9c8c389
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "producto": "Monitor Samsung 27 pulgadas (actualizado)",
+  "stockAmount": 75
+}
+
+### delete con x-api-key valida
+DELETE {{urlBase}}/productos/e441ed75-2961-4f4f-be46-e22fc9c8c389
+x-api-key: {{apiKey}}
+
+
